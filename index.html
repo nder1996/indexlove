@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor Eterno</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #ffecd2, #fcb69f);
+            background-size: 400% 400%;
+            animation: romanticGradient 10s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes romanticGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Corazones flotantes */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 25px;
+            color: rgba(220, 20, 60, 0.6);
+            animation: heartFloat 8s ease-in-out infinite;
+        }
+        
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            25% { opacity: 1; }
+            50% { transform: translateY(-150px) rotate(180deg); opacity: 0.8; }
+            75% { opacity: 0.5; }
+        }
+        
+        /* Contenedor principal */
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Tarjeta principal */
+        .love-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(220, 20, 60, 0.15);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(0%) translateY(0%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        /* Títulos románticos */
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #8B008B;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #C71585;
+            margin-bottom: 40px;
+            font-weight: 500;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* Texto de amor legible */
+        .love-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #2F2F2F;
+            margin-bottom: 40px;
+            text-align: justify;
+            font-weight: 400;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .love-text p {
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: #DC143C;
+            font-weight: 600;
+            font-style: italic;
+            background: linear-gradient(45deg, #FFB6C1, #FFC0CB);
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+        
+
+        
+        /* Frases románticas */
+        .romantic-quotes {
+            background: linear-gradient(45deg, #FFF0F5, #FFEBEF);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 2px solid #FFB6C1;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .quote-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #8B008B;
+            margin-bottom: 25px;
+        }
+        
+        .quote-text {
+            font-size: 1.2rem;
+            color: #2F2F2F;
+            line-height: 1.7;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        /* Promesa de amor */
+        .promise-section {
+            background: linear-gradient(45deg, #FFEBEF, #FFF0F5);
+            border-radius: 25px;
+            padding: 45px;
+            margin: 50px 0;
+            border: 3px solid #FF1493;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .promise-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #8B008B;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .promise-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #2F2F2F;
+            font-weight: 500;
+        }
+        
+        /* Contador de amor */
+        .love-counter {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 2px solid #FF69B4;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .counter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #8B008B;
+            margin-bottom: 25px;
+        }
+        
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .time-box {
+            background: linear-gradient(45deg, #FF1493, #FF69B4);
+            color: white;
+            padding: 20px 15px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 90px;
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
+        }
+        
+        .time-number {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .time-label {
+            display: block;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+        
+        /* Mensaje final */
+        .final-message {
+            margin-top: 50px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #DC143C;
+            margin-top: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-card {
+                padding: 30px 20px;
+                margin: 15px;
+            }
+            
+            .main-title {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .love-text {
+                font-size: 1.1rem;
+                text-align: center;
+            }
+            
+            .timer-grid {
+                gap: 15px;
+            }
+            
+            .time-box {
+                min-width: 75px;
+                padding: 15px 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.8rem;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts"></div>
+    
+    <div class="main-container">
+        <div class="love-card">
+            <h1 class="main-title">Para Neidys, Mi Amor Eterno</h1>
+            <p class="subtitle">Desde el 19 de Julio de 2025 - Nuestro Día Especial ♥️</p>
+            
+            <div class="love-text">
+                <p>Mi querida <span class="highlight">Neidys, princesa de mi corazón</span>,</p>
+                <p>Desde aquel mágico <span class="highlight">19 de julio de 2025</span>, mi mundo cambió para siempre. Eres la <span class="highlight">luz que ilumina mis días más oscuros</span>, la melodía que hace bailar mi alma, y el amor que siempre soñé encontrar.</p>
+                <p>Cada momento a tu lado, mi hermosa Neidys, es un regalo del cielo que atesoro en lo más profundo de mi ser. Tu sonrisa es mi amanecer favorito, tus ojos son las estrellas que guían mi camino, y tu amor es el refugio más dulce donde encuentra paz mi corazón.</p>
+                <p>Contigo, mi amor, el futuro no me asusta, <span class="highlight">me llena de ilusión y esperanza infinita</span>. No solo quiero casarme contigo, quiero envejecer a tu lado, crear millones de recuerdos hermosos juntos, y amarte cada día con más intensidad que el anterior.</p>
+            </div>
+            
+
+            
+            <div class="romantic-quotes">
+                <h2 class="quote-title">Para Ti, Mi Neidys Hermosa</h2>
+                <p class="quote-text">
+                    "En tus ojos, mi amor, encontré mi hogar. En tu sonrisa hallé mi felicidad completa. En tu amor descubrí mi propósito de vida. Neidys, eres la respuesta a todas mis oraciones y el sueño más hermoso que se hizo realidad."
+                </p>
+            </div>
+            
+            <div class="promise-section">
+                <h2 class="promise-title">Mi Promesa Sagrada Para Neidys</h2>
+                <p class="promise-text">
+                    Mi amor, prometo amarte en cada amanecer dorado y en cada atardecer romántico. Prometo cuidarte en las tormentas de la vida y celebrar contigo cada pequeña victoria. Prometo ser tu compañero fiel, tu mejor amigo, tu confidente y tu amor eterno. Neidys, eres mi presente más hermoso y mi futuro más deseado. Juntos escribiremos la historia de amor más bella que el mundo haya conocido, una historia llena de risas, aventuras, comprensión y un amor que crecerá cada día hasta el infinito.
+                </p>
+            </div>
+            
+            <div class="love-counter">
+                <h3 class="counter-title">Cada Segundo Te Amo Más ♥️</h3>
+                <p style="color: #8B008B; font-size: 1.2rem; margin-bottom: 20px; font-style: italic;">
+                    Desde nuestro aniversario del 19 de Julio de 2025
+                </p>
+                <div class="timer-grid" id="loveTimer">
+                    <div class="time-box">
+                        <span class="time-number" id="days">0</span>
+                        <span class="time-label">Días amándote</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="hours">0</span>
+                        <span class="time-label">Horas de amor</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="minutes">0</span>
+                        <span class="time-label">Minutos juntos</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="seconds">0</span>
+                        <span class="time-label">Segundos de felicidad</span>
+                    </div>
+                </div>
+                <p style="color: #DC143C; font-size: 1.3rem; margin-top: 25px; font-weight: 600; font-style: italic;">
+                    "Con cada segundo que pasa, mi amor por ti crece infinitamente más" 💕
+                </p>
+            </div>
+            
+            <div class="final-message">
+                <div class="love-text">
+                    <p>Gracias, mi hermosa Neidys, por ser mi <span class="highlight">compañera de vida perfecta</span>, mi mejor amiga del alma, mi confidente de secretos y mi gran amor verdadero. Eres todo lo que necesito para ser feliz y más de lo que jamás soñé merecer.</p>
+                    <p>Contigo he aprendido que el amor verdadero no es solo una emoción pasajera, sino una decisión diaria de elegirte una y otra vez, de construir sueños juntos y de crear un futuro lleno de amor, risas y complicidad.</p>
+                    <p><span class="highlight">Te amo hoy, mañana y para toda la eternidad, mi Neidys hermosa.</span></p>
+                </div>
+                <p class="signature">Con todo mi corazón y alma, tu futuro esposo que te adora infinitamente 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes románticos
+        function createRomanticHearts() {
+            const heartsContainer = document.querySelector('.floating-hearts');
+            const heartSymbols = ['💖', '💕', '💗', '💓', '💝', '💘', '💞', '🌹', '❤️', '💋'];
+            
+            setInterval(() => {
+                if (heartsContainer.children.length < 6) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, 10000);
+                }
+            }, 2000);
+        }
+        
+        // Contador de tiempo de amor desde el aniversario
+        function startLoveTimer() {
+            const anniversaryDate = new Date('2025-07-19'); // 19 de julio de 2025
+            
+            function updateTimer() {
+                const now = new Date();
+                const timeDifference = now - anniversaryDate;
+                
+                // Si la fecha aún no ha llegado, mostrar cuenta regresiva
+                if (timeDifference < 0) {
+                    const timeUntil = Math.abs(timeDifference);
+                    const days = Math.floor(timeUntil / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeUntil % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeUntil % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeUntil % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('days').textContent = days;
+                    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                    
+                    // Cambiar los labels para cuenta regresiva
+                    document.querySelector('#days').nextElementSibling.textContent = 'Días para nuestro aniversario';
+                    document.querySelector('#hours').nextElementSibling.textContent = 'Horas restantes';
+                    document.querySelector('#minutes').nextElementSibling.textContent = 'Minutos faltantes';
+                    document.querySelector('#seconds').nextElementSibling.textContent = 'Segundos para celebrar';
+                } else {
+                    // Si ya pasó la fecha, mostrar tiempo transcurrido
+                    const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('days').textContent = days.toLocaleString();
+                    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                }
+            }
+            
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+        
+        // Efectos de interacción
+        function addLoveInteractions() {
+            // Efectos suaves al hacer hover en las secciones
+            const sections = document.querySelectorAll('.romantic-quotes, .promise-section, .love-counter');
+            
+            sections.forEach(section => {
+                section.addEventListener('mouseenter', () => {
+                    section.style.transform = 'translateY(-5px)';
+                    section.style.transition = 'transform 0.3s ease';
+                });
+                
+                section.addEventListener('mouseleave', () => {
+                    section.style.transform = 'translateY(0)';
+                });
+            });
+        }
+        
+        // Inicializar todo
+        document.addEventListener('DOMContentLoaded', function() {
+            createRomanticHearts();
+            startLoveTimer();
+            addLoveInteractions();
+            
+            // Animación de entrada suave
+            const loveCard = document.querySelector('.love-card');
+            loveCard.style.opacity = '0';
+            loveCard.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                loveCard.style.transition = 'all 1s ease-out';
+                loveCard.style.opacity = '1';
+                loveCard.style.transform = 'translateY(0)';
+            }, 200);
+        });
+    </script>
+</body>
+</html>
